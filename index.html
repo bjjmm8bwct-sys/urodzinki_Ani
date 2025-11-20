@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Specjalne Życzenia dla Kasi! 🎁</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ************************************************
+         * 1. ZMIENNE I PODSTAWOWE STYLE (Zmień kolory tutaj)
+         ************************************************
+        */
+        :root {
+            --primary-color: #ff6f61; /* CIEPŁY RÓŻ - główny kolor akcentu */
+            --secondary-color: #6a0572; /* CIEMNY FIOLET - kolor nagłówków i kart */
+            --accent-color: #ffcf33; /* ŻÓŁTY - efekt WOW, konfetti */
+            --text-color: #333;
+            --light-bg: #fdfdfd;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Tło: piękny gradient */
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* ************************************************
+         * 2. STYL GŁÓWNEGO KONTENERA I SEKCJI
+         ************************************************
+        */
+        .container {
+            background-color: var(--light-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            text-align: center;
+            max-width: 90%;
+            width: 500px;
+            position: relative;
+        }
+
+        section {
+            display: none;
+            padding: 20px 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1, h2 {
+            font-family: 'Pacifico', cursive;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: var(--accent-color);
+            text-shadow: 2px 2px var(--primary-color);
+        }
+        
+        /* ************************************************
+         * 3. STYLE PRZYCISKÓW
+         ************************************************
+        */
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background-color: #e65c50; 
+            transform: translateY(-3px);
+        }
+        
+        /* ************************************************
+         * 4. STYL SEKCJI ŻYCZEŃ (INTERAKTYWNE KARTY)
+         ************************************************
+        */
+        .card-container {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .wish-card {
+            width: 120px;
+            height: 120px;
+            cursor: pointer;
+            perspective: 1000px; /* Dla efektu 3D flip */
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        .wish-card.revealed .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            box-sizing: border-box;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        .card-front {
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 0.9em;
+        }
+        .card-back {
+            background-color: var(--secondary-color);
+            color: white;
+            transform: rotateY(180deg);
+            font-size: 0.8em;
+        }
+        #continueWishesBtn {
+             display: none; /* Ukryty, dopóki wszystkie karty nie zostaną odkryte */
+        }
+
+        /* ************************************************
+         * 5. STYL SEKCJI ZAGADKI/MISJI
+         ************************************************
+        */
+        .quiz-section input[type="text"] {
+            padding: 10px 15px;
+            border: 2px solid var(--primary-color);
+            border-radius: 25px;
+            font-size: 1em;
+            width: 80%;
+            max-width: 250px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .quiz-feedback {
+            color: red;
+            margin-top: -5px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            min-height: 20px; 
+        }
+
+        /* ************************************************
+         * 6. STYL SEKCJI PREZENTU (EFEKT WOW)
+         ************************************************
+        */
+        .gift-section .gift-card {
+            background: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+            color: white;
+            padding: 40px 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            animation: pulse 1.5s infinite alternate; /* Animacja pulsowania */
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4); }
+            to { transform: scale(1.03); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
+        }
+
+        .gift-card h3 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5em;
+            color: white; 
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            margin: 0;
+        }
+        .gift-card p {
+            font-size: 1.2em;
+            color: #eee;
+            margin-top: 15px;
+        }
+
+        /* Konfetti CSS */
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-color);
+            opacity: 0;
+            animation: fall 3s ease-out forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ************************************************
+         * 7. RESPONSYWNOŚĆ (PRIORYTET MOBILNY)
+         ************************************************
+        */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2em; }
+            .container { padding: 20px 15px; width: 95%; }
+            .btn { padding: 10px 18px; font-size: 1em; }
+            .card-container { flex-direction: column; align-items: center; } /* Karty jedna pod drugą */
+            .wish-card { width: 90%; height: 80px; }
+            .card-back { font-size: 0.9em; }
+            .gift-card h3 { font-size: 2em; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <section id="welcome-section" class="active">
+            <h1>Wszystkiego Najlepszego, Kasiu!</h1>
+            <p>Przygotowałem dla Ciebie niespodziankę. Kliknij poniżej, aby rozpocząć przygodę!</p>
+            <button class="btn" onclick="nextSection('wishes-section')">Rozpocznij przygodę 🎉</button>
+        </section>
+
+        <section id="wishes-section">
+            <h2>Przesłanie od Serca</h2>
+            <p>Odkryj każdą z kart, aby poznać moje życzenia i iść dalej.</p>
+
+            <div class="card-container">
+                <div class="wish-card" id="card1" onclick="revealCard(this)">
+                    <div class="card-inner">
+                        <div class="card-face card-front">Karta 1</div>
+                        <div class="card-face card-back">Życzę Ci, by Twoja droga była pełna inspiracji, a każdy nowy dzień przynosił powód do śmiechu!</div>
+                    </div>
+                </div>
+                <div class="wish-card" id="card2" onclick="revealCard(this)">
+                    <div class="card-inner">
+                        <div class="card-face card-front">Karta 2</div>
+                        <div class="card-face card-back">Odwagi w spełnianiu marzeń, kreatywności w pracy i dużo, dużo zasłużonego relaksu!</div>
+                    </div>
+                </div>
+                <div class="wish-card" id="card3" onclick="revealCard(this)">
+                    <div class="card-inner">
+                        <div class="card-face card-front">Karta 3</div>
+                        <div class="card-face card-back">Pamiętaj, jesteś wspaniałą przyjaciółką! Życzę Ci zdrowia i mnóstwa miłości wokół.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn" id="continueWishesBtn" onclick="nextSection('quiz-section')">Dalej do Misji</button>
+        </section>
+
+        <section id="quiz-section">
+            <h2>Misja Specjalna 🤫</h2>
+            <p>Aby dotrzeć do skarbu, musisz rozwiązać prostą zagadkę.</p>
+            
+            <p>Jaka jest **Twoja ulubiona kawa**? (Wpisz małą literą, bez polskich znaków)</p>
+
+            <input type="text" id="answerInput" placeholder="Wpisz odpowiedź..." maxlength="20">
+            <div class="quiz-feedback" id="feedback"></div>
+
+            <button class="btn" onclick="checkAnswer()">Sprawdź Hasło</button>
+        </section>
+
+        <section id="gift-section">
+            <div class="gift-card">
+                <h3>GRATULACJE! DOTARŁAŚ DO CELU!</h3>
+                <p>Oto Twój super prezent:</p>
+                
+                <div style="margin-top: 25px;">
+                    <h2>✨ Zaproszenie na Sesję Zdjęciową ✨</h2>
+                    <p style="font-size: 1.1em; font-weight: bold; color: var(--accent-color);">
+                        Pełne szczegóły i voucher znajdziesz pod linkiem:
+                    </p>
+                    <a href="[TWÓJ LINK DO VOUCHERA/PDF]" target="_blank" class="btn" style="background-color: var(--secondary-color); text-decoration: none;">
+                        Odbierz Swój Prezent!
+                    </a>
+                </div>
+            </div>
+            <p style="margin-top: 20px;">Miłego świętowania! ❤️</p>
+        </section>
+        
+        <footer>
+            <p style="font-size: 0.8em; color: #aaa;">Strona stworzona specjalnie dla Kasi.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        /* ************************************************
+         * LOGIKA JAVASCRIPT
+         ************************************************
+        */
+        let currentSectionId = 'welcome-section';
+        let revealedCardsCount = 0;
+        const totalCards = 3;
+
+        // Hasło do zagadki (WAŻNE: Podmień "kawa" na swoje hasło!)
+        const CORRECT_ANSWER = "latte"; 
+
+        /**
+         * Zmienia wyświetlaną sekcję z płynnym przejściem.
+         * @param {string} nextId ID następnej sekcji (np. 'wishes-section').
+         */
+        function nextSection(nextId) {
+            const current = document.getElementById(currentSectionId);
+            const next = document.getElementById(nextId);
+
+            if (current) {
+                current.classList.remove('active');
+            }
+
+            // Małe opóźnienie, aby animacja wyjścia mogła się zakończyć
+            setTimeout(() => {
+                current.style.display = 'none';
+                if (next) {
+                    next.style.display = 'block';
+                    // Wymuś odświeżenie stylu, zanim dodasz 'active' dla animacji wejścia
+                    void next.offsetWidth; 
+                    next.classList.add('active');
+                    currentSectionId = nextId;
+                }
+                
+                // Uruchomienie efektu konfetti, jeśli wchodzimy do sekcji prezentu
+                if (nextId === 'gift-section') {
+                    startConfetti();
+                }
+            }, 600);
+        }
+
+        /**
+         * Odwraca kartę życzeń i sprawdza, czy wszystkie zostały odkryte.
+         * @param {HTMLElement} card Element klikniętej karty.
+         */
+        function revealCard(card) {
+            if (!card.classList.contains('revealed')) {
+                card.classList.add('revealed');
+                revealedCardsCount++;
+
+                if (revealedCardsCount === totalCards) {
+                    // Po odkryciu wszystkich kart pokaż przycisk "Dalej"
+                    document.getElementById('continueWishesBtn').style.display = 'block';
+                }
+            }
+        }
+
+        /**
+         * Sprawdza odpowiedź użytkownika w sekcji Zagadki.
+         */
+        function checkAnswer() {
+            const input = document.getElementById('answerInput');
+            const feedback = document.getElementById('feedback');
+            
+            // Czyszczenie i konwersja do małych liter
+            const userAnswer = input.value.trim().toLowerCase().replace(/[^a-z0-9]/g, ''); 
+
+            if (userAnswer === CORRECT_ANSWER) {
+                feedback.style.color = 'green';
+                feedback.textContent = "🥳 Bingo! To jest poprawna odpowiedź!";
+                // Opóźnienie przed przejściem do sekcji prezentu
+                setTimeout(() => {
+                    nextSection('gift-section');
+                }, 1000);
+            } else {
+                feedback.style.color = 'red';
+                feedback.textContent = "❌ Nie do końca... Spróbuj ponownie!";
+                input.value = ''; // Wyczyść pole
+            }
+        }
+
+        /**
+         * Generuje i animuje konfetti CSS.
+         */
+        function startConfetti() {
+            const giftSection = document.getElementById('gift-section');
+            const pieces = 50; 
+            const colors = ['var(--primary-color)', 'var(--secondary-color)', 'var(--accent-color)', 'white'];
+
+            for (let i = 0; i < pieces; i++) {
+                const piece = document.createElement('div');
+                piece.classList.add('confetti-piece');
+                piece.style.top = `${Math.random() * 50 - 20}%`; 
+                piece.style.left = `${Math.random() * 100}%`;
+                piece.style.width = `${Math.random() * 10 + 5}px`;
+                piece.style.height = piece.style.width;
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDelay = `${Math.random() * 0.5}s`;
+                piece.style.animationDuration = `${Math.random() * 1.5 + 1.5}s`;
+                
+                // Użyj body jako kontenera, aby konfetti leciało przez całą stronę
+                document.body.appendChild(piece); 
+                
+                // Usunięcie po animacji, by nie zaśmiecać DOM
+                piece.addEventListener('animationend', () => piece.remove());
+            }
+        }
+
+    </script>
+</body>
+</html>
